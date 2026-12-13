@@ -1,0 +1,179 @@
+% Design Spec -- Smart Vivarium Management System (Group 6)
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+% Red text = placeholder to confirm. When everything is checked, change {red} to {black}.
+\newcommand{\tbc}[1]{\textcolor{red}{#1}}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  \vspace*{2in}
+  {\Huge\bfseries Design Spec\par}
+  \vspace{0.3in}
+  {\LARGE Smart Vivarium Management System\par}
+  \vfill
+  {\Large Group 6\par}
+  \vspace{0.2in}
+  {\large December 2026\par}
+  \vspace*{1in}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+\section{Overview}
+This document lists every page, part, and tool of the Smart Vivarium Management System,
+and every package needed to run it in Docker.
+
+\section{Pages}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}l L@{}}
+  \toprule
+  \textbf{Page} & \textbf{What It Does} \\
+  \midrule
+  Login             & Sign in with email and password. \\
+  Register          & Create a new account. \\
+  Dashboard         & Shows every enclosure with its latest reading and status
+                      (In Range, Warning, Critical), plus feedings and tasks due soon. \\
+  Enclosure         & Edit enclosure settings and safe ranges, view history charts,
+                      log readings, and turn the simulated sensor on or off. \\
+  Animal Profile    & Species, name, feeding interval, and feeding history. \\
+  Feeding Log       & Record a feeding and see the next due date. \\
+  Maintenance       & Create tasks and mark them done. \\
+  Alerts            & List of alerts that can be marked resolved. \\
+  Settings          & Change units (\textdegree F or \textdegree C), email, password,
+                      or delete the account. \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Parts}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}l l L@{}}
+  \toprule
+  \textbf{Part} & \textbf{Technology} & \textbf{Role} \\
+  \midrule
+  Client           & React (Vite)     & The pages above. \\
+  API server       & Node.js, Express & Login, saving data, checking readings, creating
+                                        alerts, scheduled checks. \\
+  Database         & PostgreSQL       & Stores all data. \\
+  Sensor simulator & Node.js script   & Sends fake readings to the API every 5 minutes. \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Tools}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}l L@{}}
+  \toprule
+  \textbf{Tool} & \textbf{Used For} \\
+  \midrule
+  GitHub          & Source code and documents. \\
+  Jira            & Sprints, tasks, and bug tracking. \\
+  TestRail        & Test cases and test run reports. \\
+  Docker, Docker Compose & Running every part with one command. \\
+  VS Code         & Code editor. \\
+  Overleaf / LaTeX & Writing the project documents. \\
+  Postman         & Testing API endpoints. \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Packages and Dependencies}
+Every container uses the official image with no extra tuning. Package versions are
+whatever \texttt{npm install} picks; they are recorded in each \texttt{package-lock.json}.
+
+\subsection{Client Container}
+Base image: \texttt{node:20}. Runs the Vite development server on its default port, 5173
+(\texttt{npm run dev -- --host}, so it can be reached from outside the container).
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}l L@{}}
+  \toprule
+  \textbf{Package} & \textbf{Purpose} \\
+  \midrule
+  react, react-dom  & User interface. \\
+  react-router-dom  & Page navigation. \\
+  recharts          & History charts. \\
+  vite              & Development server and build tool (comes with the React template). \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{API Server Container}
+Base image: \texttt{node:20}. Runs \texttt{node index.js} on port 3000.
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}l L@{}}
+  \toprule
+  \textbf{Package} & \textbf{Purpose} \\
+  \midrule
+  express      & Web server and REST API. \\
+  pg           & Connects to PostgreSQL. \\
+  bcrypt       & Hashes passwords. \\
+  jsonwebtoken & Login tokens. \\
+  cors         & Lets the client (port 5173) call the API (port 3000). \\
+  dotenv       & Reads the \texttt{.env} file when running without Docker. \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+\noindent Scheduled alert checks use JavaScript's built-in \texttt{setInterval}, so no
+scheduling package is needed.
+
+\subsection{Sensor Simulator Container}
+Base image: \texttt{node:20}. No packages: it uses Node's built-in \texttt{fetch} and
+\texttt{setInterval} to send a reading every 5 minutes.
+
+\subsection{Database Container}
+Image: \texttt{postgres:16}. No extra packages. Tables are created from
+\texttt{db/init.sql} the first time the container starts.
+
+\section{docker-compose File}
+\begin{verbatim}
+services:
+  db:
+    image: postgres:16
+    env_file: .env
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  api:
+    build: ./server
+    env_file: .env
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+
+  client:
+    build: ./client
+    ports:
+      - "5173:5173"
+    depends_on:
+      - api
+
+  simulator:
+    build: ./simulator
+    env_file: .env
+    depends_on:
+      - api
+
+volumes:
+  db-data:
+\end{verbatim}
+
+\noindent All settings, including the database password and the login secret, are in one
+\texttt{.env} file that is not committed to GitHub; \texttt{.env.example} shows the format.
+
+\end{document}
