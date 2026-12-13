@@ -29,8 +29,10 @@
 \clearpage
 
 \section{Overview}
-This document lists every page, part, and tool of the Smart Vivarium Management System,
-and every package needed to run it in Docker.
+This document breaks down every page, part, and tool of the Smart Vivarium Management
+System, and lists every package, dependency, and library we would need in each Docker
+container for the project to run. It is a design: it describes the planned setup, which we
+kept as simple as possible by using default settings wherever no tuning was needed.
 
 \section{Pages}
 \begin{table}[H]
@@ -89,56 +91,100 @@ and every package needed to run it in Docker.
 \end{tabularx}
 \end{table}
 
-\section{Packages and Dependencies}
-Every container uses the official image with no extra tuning. Package versions are
-whatever \texttt{npm install} picks; they are recorded in each \texttt{package-lock.json}.
-
-\subsection{Client Container}
-Base image: \texttt{node:20}. Runs the Vite development server on its default port, 5173
-(\texttt{npm run dev -- --host}, so it can be reached from outside the container).
+\section{Containers at a Glance}
 \begin{table}[H]
 \centering
-\begin{tabularx}{\textwidth}{@{}l L@{}}
+\begin{tabularx}{\textwidth}{@{}l l L@{}}
   \toprule
-  \textbf{Package} & \textbf{Purpose} \\
+  \textbf{Container} & \textbf{Expected Image} & \textbf{Packages} \\
   \midrule
-  react, react-dom  & User interface. \\
-  react-router-dom  & Page navigation. \\
-  recharts          & History charts. \\
-  vite              & Development server and build tool (comes with the React template). \\
+  client    & \texttt{node:20}     & react, react-dom, react-router-dom, recharts, vite \\
+  api       & \texttt{node:20}     & express, pg, bcrypt, jsonwebtoken, cors, dotenv \\
+  simulator & \texttt{node:20}     & None (built-in Node features only) \\
+  db        & \texttt{postgres:16} & None \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+\noindent We would use the official images with no extra tuning. Package versions would
+be whatever \texttt{npm install} chooses, recorded in each \texttt{package-lock.json}.
+
+\section{Frontend (Client Container)}
+Expected image: \texttt{node:20}. The client would run on the Vite development server's
+default port, 5173.
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}l l L@{}}
+  \toprule
+  \textbf{Category} & \textbf{Our Choice} & \textbf{Packages and Notes} \\
+  \midrule
+  Library           & React          & react, react-dom \\
+  Page navigation   & React Router   & react-router-dom \\
+  Charts            & Recharts       & recharts \\
+  Build tool        & Vite           & vite (comes with the React template; replaces
+                                       react-scripts) \\
+  CSS               & Plain CSS      & None. Vite's default CSS support is enough; no
+                                       Bootstrap, Material UI, Sass, or Less. \\
+  Package manager   & npm            & Comes with Node.js. \\
   \bottomrule
 \end{tabularx}
 \end{table}
 
-\subsection{API Server Container}
-Base image: \texttt{node:20}. Runs \texttt{node index.js} on port 3000.
+\section{Backend (API Server Container)}
+Expected image: \texttt{node:20}. The API would run on port 3000.
 \begin{table}[H]
 \centering
-\begin{tabularx}{\textwidth}{@{}l L@{}}
+\begin{tabularx}{\textwidth}{@{}l l L@{}}
   \toprule
-  \textbf{Package} & \textbf{Purpose} \\
+  \textbf{Category} & \textbf{Our Choice} & \textbf{Packages and Notes} \\
   \midrule
-  express      & Web server and REST API. \\
-  pg           & Connects to PostgreSQL. \\
-  bcrypt       & Hashes passwords. \\
-  jsonwebtoken & Login tokens. \\
-  cors         & Lets the client (port 5173) call the API (port 3000). \\
-  dotenv       & Reads the \texttt{.env} file when running without Docker. \\
+  Framework         & Express        & express. No body-parser: Express reads JSON itself. \\
+  Cross-origin      & CORS           & cors, so the client (port 5173) can call the API
+                                       (port 3000). \\
+  Settings          & dotenv         & dotenv, to read \texttt{.env} when running without
+                                       Docker. \\
+  Authentication    & JWT            & jsonwebtoken for login tokens. No passport: email
+                                       and password is the only login method. \\
+  Password hashing  & bcrypt         & bcrypt \\
+  Database driver   & PostgreSQL     & pg \\
+  Scheduled checks  & Built in       & None. JavaScript's \texttt{setInterval} runs the
+                                       alert checks. \\
+  File uploads      & Not needed     & None. No multer: the app has no file uploads. \\
+  Development       & nodemon        & Used on our computers only, to restart the server
+                                       on changes; not needed in the container. \\
   \bottomrule
 \end{tabularx}
 \end{table}
-\noindent Scheduled alert checks use JavaScript's built-in \texttt{setInterval}, so no
-scheduling package is needed.
 
-\subsection{Sensor Simulator Container}
-Base image: \texttt{node:20}. No packages: it uses Node's built-in \texttt{fetch} and
-\texttt{setInterval} to send a reading every 5 minutes.
+\section{Sensor Simulator Container}
+Expected image: \texttt{node:20}. No packages: it would use Node's built-in \texttt{fetch}
+and \texttt{setInterval} to send a reading to the API every 5 minutes.
 
-\subsection{Database Container}
-Image: \texttt{postgres:16}. No extra packages. Tables are created from
-\texttt{db/init.sql} the first time the container starts.
+\section{Database Container}
+Expected image: \texttt{postgres:16}. No extra packages. The tables from the SDD would be
+created from \texttt{db/init.sql} the first time the container starts.
+
+\section{Hosting and Deployment}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}l l L@{}}
+  \toprule
+  \textbf{Category} & \textbf{Our Choice} & \textbf{Notes} \\
+  \midrule
+  Web server        & None           & No NGINX or Apache. The Vite and Express defaults
+                                       serve the client and the API. \\
+  Hosting           & Local          & Runs on a team member's computer with Docker
+                                       Desktop. \\
+  Cloud platform    & None for now   & Deploying to a cloud host (for example AWS) is
+                                       future work; it would add NGINX to serve the built
+                                       client. \\
+  \bottomrule
+\end{tabularx}
+\end{table}
 
 \section{docker-compose File}
+The planned \texttt{docker-compose.yml} lists each service with its expected image. The
+\texttt{client/}, \texttt{server/}, and \texttt{simulator/} folders would each hold that
+part's code and a Dockerfile based on \texttt{node:20}.
 \begin{verbatim}
 services:
   db:
@@ -149,7 +195,7 @@ services:
       - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
 
   api:
-    build: ./server
+    build: ./server        # expected image: node:20
     env_file: .env
     ports:
       - "3000:3000"
@@ -157,14 +203,14 @@ services:
       - db
 
   client:
-    build: ./client
+    build: ./client        # expected image: node:20
     ports:
       - "5173:5173"
     depends_on:
       - api
 
   simulator:
-    build: ./simulator
+    build: ./simulator     # expected image: node:20
     env_file: .env
     depends_on:
       - api
@@ -173,7 +219,8 @@ volumes:
   db-data:
 \end{verbatim}
 
-\noindent All settings, including the database password and the login secret, are in one
-\texttt{.env} file that is not committed to GitHub; \texttt{.env.example} shows the format.
+\noindent All settings, including the database password and the login secret, would be in
+one \texttt{.env} file that is not committed to GitHub; \texttt{.env.example} shows the
+format.
 
 \end{document}
