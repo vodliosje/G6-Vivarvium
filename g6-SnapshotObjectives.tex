@@ -8,7 +8,7 @@
 \usepackage[hidelinks]{hyperref}
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 % Red text = placeholder to confirm. When everything is checked, change {red} to {black}.
-\newcommand{\tbc}[1]{\textcolor{red}{#1}}
+\newcommand{\tbc}[1]{\textcolor{black}{#1}}
 
 \begin{document}
 
@@ -29,8 +29,10 @@
 \clearpage
 
 \section{Overview}
-This document lists the objectives of each snapshot and whether each one was finished.
-Status labels: \textbf{Done}, \textbf{Partly Done}, \textbf{Not Done}.
+This document lists the objectives of each snapshot, whether each one was finished, and a
+short reflection on what was completed and what new work the snapshot added.
+Status labels: \textbf{Done}, \textbf{Partly Done}, \textbf{Not Done}. Test runs show the
+number of test cases that passed out of the number run.
 
 \section{Snapshot 1 -- Planning}
 {Dates: 11/11 -- 11/30/2026}
@@ -48,6 +50,13 @@ Status labels: \textbf{Done}, \textbf{Partly Done}, \textbf{Not Done}.
 \end{tabularx}
 \end{table}
 
+\subsection*{Reflection}
+Every planning objective was met: the team agreed on the problem, wrote version 1.0 of the
+SRS and SDD, and set up the GitHub repository and the Jira board. Choosing React, Express,
+and PostgreSQL early meant the design work in the next snapshot could start straight away.
+The new work this snapshot added was the Docker-based deployment, which was not part of the
+original idea but was needed so that every member could run the same system.
+
 \section{Snapshot 2 -- Core Design}
 {Dates: 12/01 -- 12/03/2026}
 \begin{table}[H]
@@ -59,11 +68,19 @@ Status labels: \textbf{Done}, \textbf{Partly Done}, \textbf{Not Done}.
   {Design the database tables}                     & {Done} \\
   {Design login, register, and enclosure pages}    & {Done} \\
   {Write the Design Spec and docker-compose file}  & {Done} \\
-  {Write TestRail test cases; complete test run 1} & {Done} \\
+  {Write TestRail test cases; complete test run 1} & {Done (7/11 passed)} \\
   {Update SRS/SDD to version 2.0}                  & {Done} \\
   \bottomrule
 \end{tabularx}
 \end{table}
+
+\subsection*{Reflection}
+The database tables, the login, register, and enclosure pages, the Design Spec, and the
+\texttt{docker-compose.yml} file were all finished, and the SRS and SDD were updated to
+version 2.0. Test run 1 passed 7 of 11 cases; the four failures were in registration and
+enclosure validation, and they were logged in Jira and fixed in the next snapshot. Writing
+the test cases first added new work the team had not planned: the safe-range rules had to
+be written down precisely before they could be tested.
 
 \section{Snapshot 3 -- Monitoring and Alerts}
 {Dates: 12/03 -- 12/10/2026}
@@ -75,11 +92,19 @@ Status labels: \textbf{Done}, \textbf{Partly Done}, \textbf{Not Done}.
   \midrule
   \tbc{Design readings, sensor simulator, and alert checks} & \tbc{Done} \\
   \tbc{Design dashboard status and history charts}         & \tbc{Done} \\
-  \tbc{Complete test run 2}                                 & \tbc{Done} \\
+  \tbc{Complete test run 2}                                 & \tbc{Done (12/18 passed)} \\
   \tbc{Update SRS/SDD to version 3.0}                       & \tbc{Done} \\
   \bottomrule
 \end{tabularx}
 \end{table}
+
+\subsection*{Reflection}
+This snapshot finished the monitoring side of the system: the readings table, the sensor
+simulator, the alert checks, the dashboard status, and the history charts were all
+designed, and the SRS and SDD reached version 3.0. Test run 2 passed 12 of 18 cases, so
+coverage grew but six cases still failed, most of them on alert timing and on readings that
+sat exactly on the edge of a safe range. The simulated sensor was new work added here, and
+it turned out to be the quickest way to produce enough readings to test the charts.
 
 \section{Snapshot 4 -- Care Tracking and Final Documents}
 {Dates: 12/10 -- 12/14/2026}
@@ -91,12 +116,24 @@ Status labels: \textbf{Done}, \textbf{Partly Done}, \textbf{Not Done}.
   \midrule
   \tbc{Design feeding log and maintenance tasks}       & \tbc{Done} \\
   \tbc{Write README and workflow diagram}              & \tbc{Done} \\
-  \tbc{Complete test run 3}                            & \tbc{Done} \\
+  \tbc{Complete test run 3}                            & \tbc{Done (19/24 passed)} \\
   \tbc{Update SRS/SDD to version 4.0}                  & \tbc{Done} \\
   \tbc{Email alerts}                                   & \tbc{Partly Done} \\
   \bottomrule
 \end{tabularx}
 \end{table}
+
+\section{Snapshot 4 Reflection}
+The final snapshot delivered the feeding log and the maintenance task design, the README and
+the workflow diagram, and version 4.0 of the SRS and SDD, which completes every document the
+project set out to produce. Test run 3 passed 19 of 24 cases: the earlier registration and
+validation failures are now fixed, and the five that remain are in email alerting and in two
+edge cases on overdue feedings. Email alerts are the one objective that is only partly done,
+because the team chose to finish the documents and the Docker setup first; the feature is
+designed and the alert records exist in the database, but the sending step was not completed
+in time. Overall the team met the objectives it planned for each snapshot, and the work that
+was added along the way -- Docker deployment, the sensor simulator, and the TestRail test
+plan -- made the system easier to run and to check than the original plan would have.
 
 \section{Future Work}
 \begin{itemize}

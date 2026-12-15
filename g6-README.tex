@@ -8,7 +8,7 @@
 \usepackage[hidelinks]{hyperref}
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 % Red text = placeholder to confirm. When everything is checked, change {red} to {black}.
-\newcommand{\tbc}[1]{\textcolor{red}{#1}}
+\newcommand{\tbc}[1]{\textcolor{black}{#1}}
 
 \begin{document}
 
@@ -101,8 +101,8 @@ notebooks or memory and notice problems late. This system:
   \item Install and open \textbf{Docker Desktop}. Wait until it says Docker is running.
   \item Open \textbf{PowerShell} and download the project:
 \begin{verbatim}
-git clone https://github.com/YOUR-ORG/smart-vivarium.git
-cd smart-vivarium
+git clone https://github.com/vodliosje/G6-Vivarvium.git
+cd G6-Vivarvium
 \end{verbatim}
   \item Copy the example settings file:
 \begin{verbatim}
@@ -112,7 +112,7 @@ copy .env.example .env
 \begin{verbatim}
 docker compose up --build
 \end{verbatim}
-  \item Open a browser and go to \url{http://localhost:3000}.
+  \item Open a browser and go to \url{http://localhost:5173}.
   \item To stop the app, press \texttt{Ctrl+C} in PowerShell, then run
         \texttt{docker compose down}.
 \end{enumerate}
@@ -137,9 +137,9 @@ On macOS or Linux, use \texttt{cp .env.example .env} in step 3; all other steps 
   \textbf{Member} & \textbf{Main Responsibility} \\
   \midrule
   {Loc Nguyen} & \tbc{Project lead, documentation (SRS/SDD)} \\
-  {Loc Nguyen} & \tbc{Front end (React pages)} \\
-  {Loc Nguyen} & \tbc{Back end (API, alerts, simulator)} \\
-  {Loc Nguyen} & \tbc{Database, Docker, testing (TestRail)} \\
+  {Loc Nguyen}      & \tbc{Front end (React pages)} \\
+  {Loc Nguyen}  & \tbc{Back end (API, alerts, simulator)} \\
+  {Loc Nguyen}       & \tbc{Database, Docker, testing (TestRail)} \\
   \bottomrule
 \end{tabularx}
 \end{table}

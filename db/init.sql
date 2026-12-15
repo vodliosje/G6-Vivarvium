@@ -6,6 +6,7 @@
 -- Accounts (Login, Register, Settings pages)
 CREATE TABLE users (
   id            SERIAL PRIMARY KEY,
+  name          TEXT NOT NULL,
   email         TEXT NOT NULL UNIQUE,
   password_hash TEXT NOT NULL,
   -- Settings page: temperature units, 'F' or 'C'
@@ -18,6 +19,9 @@ CREATE TABLE enclosures (
   id              SERIAL PRIMARY KEY,
   user_id         INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   name            TEXT NOT NULL,
+  type            TEXT,
+  -- The simulator's key, stored hashed; it can only add readings.
+  device_key_hash TEXT,
   -- Safe ranges, stored in Celsius and percent relative humidity.
   temp_min_c      NUMERIC(5,2) NOT NULL,
   temp_max_c      NUMERIC(5,2) NOT NULL,
@@ -71,6 +75,7 @@ CREATE TABLE feedings (
   id        SERIAL PRIMARY KEY,
   animal_id INTEGER NOT NULL REFERENCES animals(id) ON DELETE CASCADE,
   fed_at    TIMESTAMPTZ NOT NULL DEFAULT now(),
+  food_type TEXT,
   notes     TEXT
 );
 
@@ -88,7 +93,8 @@ CREATE TABLE maintenance_tasks (
 
 CREATE INDEX idx_tasks_enclosure_due ON maintenance_tasks(enclosure_id, due_at);
 
--- Alerts page. Created by the API's scheduled checks (setInterval).
+-- Alerts page. Created by the API when a reading is out of range, and by
+-- its scheduled checks (setInterval) for overdue feedings and tasks.
 CREATE TABLE alerts (
   id           SERIAL PRIMARY KEY,
   enclosure_id INTEGER NOT NULL REFERENCES enclosures(id) ON DELETE CASCADE,
