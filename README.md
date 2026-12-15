@@ -2,8 +2,8 @@
 
 A web app that helps reptile and amphibian owners track enclosure temperature and humidity, feeding, and maintenance, with alerts when something needs attention.
 
-- **Jira board:** https://cs3338-group-6.atlassian.net/jira/software/projects/SV/summary
-- **Presentation video:** https://youtu.be/eenuyxhddy8
+- **Jira board:** (https://cs3338-group-6.atlassian.net/)
+- **Presentation video:** (https://youtu.be/eenuyxhddy8)
 
 ## Documents
 
@@ -22,11 +22,11 @@ A web app that helps reptile and amphibian owners track enclosure temperature an
 1. Install and open Docker Desktop.
 2. In PowerShell:
    ```
-   git clone https://github.com/vodliosje/G6-Vivarvium.git
-   cd G6-Vivarvium
+   git clone YOUR-REPO-LINK
+   cd smart-vivarium
    copy .env.example .env
    docker compose up --build
    ```
-3. Open http://localhost:5173
+3. Open http://localhost:3000
 
-![Workflow](workflows/g6-workflow.png)
+![Workflow](/workflow/g6-workflow.png)
