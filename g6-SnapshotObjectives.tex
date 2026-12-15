@@ -54,8 +54,8 @@ number of test cases that passed out of the number run.
 Every planning objective was met: the team agreed on the problem, wrote version 1.0 of the
 SRS and SDD, and set up the GitHub repository and the Jira board. Choosing React, Express,
 and PostgreSQL early meant the design work in the next snapshot could start straight away.
-The new work this snapshot added was the Docker-based deployment, which was not part of the
-original idea but was needed so that every member could run the same system.
+The goal for the next snapshot was to turn this plan into the core design: accounts,
+enclosures and animals.
 
 \section{Snapshot 2 -- Core Design}
 {Dates: 12/01 -- 12/03/2026}
@@ -76,11 +76,12 @@ original idea but was needed so that every member could run the same system.
 
 \subsection*{Reflection}
 The database tables, the login, register, and enclosure pages, the Design Spec, and the
-\texttt{docker-compose.yml} file were all finished, and the SRS and SDD were updated to
-version 2.0. Test run 1 passed 7 of 11 cases; the four failures were in registration and
-enclosure validation, and they were logged in Jira and fixed in the next snapshot. Writing
-the test cases first added new work the team had not planned: the safe-range rules had to
-be written down precisely before they could be tested.
+docker-compose file were all finished, and the SRS and SDD were updated to version 2.0.
+Test run 1 passed 7 of 11 cases: creating an enclosure failed, logging out was blocked, and
+two cases were skipped (short passwords and access to another user's enclosure). Creating an
+enclosure and logging out passed in the next run. Writing the test cases first added new
+work the team had not planned: the safe-range rules had to be written down precisely before
+they could be tested.
 
 \section{Snapshot 3 -- Monitoring and Alerts}
 {Dates: 12/03 -- 12/10/2026}
@@ -90,7 +91,7 @@ be written down precisely before they could be tested.
   \toprule
   \textbf{Objective} & \textbf{Status} \\
   \midrule
-  \tbc{Design readings, sensor simulator, and alert checks} & \tbc{Done} \\
+  \tbc{Design readings, sensor simulator, and alert checks} & \tbc{Partly Done} \\
   \tbc{Design dashboard status and history charts}         & \tbc{Done} \\
   \tbc{Complete test run 2}                                 & \tbc{Done (12/18 passed)} \\
   \tbc{Update SRS/SDD to version 3.0}                       & \tbc{Done} \\
@@ -101,10 +102,13 @@ be written down precisely before they could be tested.
 \subsection*{Reflection}
 This snapshot finished the monitoring side of the system: the readings table, the sensor
 simulator, the alert checks, the dashboard status, and the history charts were all
-designed, and the SRS and SDD reached version 3.0. Test run 2 passed 12 of 18 cases, so
-coverage grew but six cases still failed, most of them on alert timing and on readings that
-sat exactly on the edge of a safe range. The simulated sensor was new work added here, and
-it turned out to be the quickest way to produce enough readings to test the charts.
+designed, though the alert checks are marked Partly Done because some of their tests did
+not pass, and the SRS and SDD reached version 3.0. Test run 2 passed 12 of 18 cases.
+Editing an enclosure and the simulated sensor failed; adding an animal, duplicate alerts and
+resolving an alert were blocked; and the cross-user access case was skipped again. All of
+these except cross-user access passed in the final run. The simulated sensor was new work
+added here, and it turned out to be the quickest way to produce enough readings to test the
+charts.
 
 \section{Snapshot 4 -- Care Tracking and Final Documents}
 {Dates: 12/10 -- 12/14/2026}
@@ -114,7 +118,7 @@ it turned out to be the quickest way to produce enough readings to test the char
   \toprule
   \textbf{Objective} & \textbf{Status} \\
   \midrule
-  \tbc{Design feeding log and maintenance tasks}       & \tbc{Done} \\
+  \tbc{Design feeding log and maintenance tasks}       & \tbc{Partly Done} \\
   \tbc{Write README and workflow diagram}              & \tbc{Done} \\
   \tbc{Complete test run 3}                            & \tbc{Done (19/24 passed)} \\
   \tbc{Update SRS/SDD to version 4.0}                  & \tbc{Done} \\
@@ -126,14 +130,17 @@ it turned out to be the quickest way to produce enough readings to test the char
 \section{Snapshot 4 Reflection}
 The final snapshot delivered the feeding log and the maintenance task design, the README and
 the workflow diagram, and version 4.0 of the SRS and SDD, which completes every document the
-project set out to produce. Test run 3 passed 19 of 24 cases: the earlier registration and
-validation failures are now fixed, and the five that remain are in email alerting and in two
-edge cases on overdue feedings. Email alerts are the one objective that is only partly done,
-because the team chose to finish the documents and the Docker setup first; the feature is
-designed and the alert records exist in the database, but the sending step was not completed
-in time. Overall the team met the objectives it planned for each snapshot, and the work that
-was added along the way -- Docker deployment, the sensor simulator, and the TestRail test
-plan -- made the system easier to run and to check than the original plan would have.
+project set out to produce. Test run 3 passed 19 of 24 cases. Two still fail: a user could
+open another user's enclosure, which is our top bug to fix, and overdue feedings do not
+create an alert. Deleting an enclosure and the out-of-range alert were blocked, though both
+passed in earlier runs, and changing temperature units was skipped.
+Three objectives are only partly done: the alert checks and the feeding log, because some
+of their tests failed or were blocked, and email alerts, because the team chose to finish
+the documents and the Docker setup first; the feature is designed and the alert records
+exist in the database, but the sending step was not completed
+in time. Overall the team met most of the objectives it planned for each snapshot, and the work that
+was added along the way -- Docker deployment and the sensor simulator -- made the system
+easier to run and to check than the original plan would have.
 
 \section{Future Work}
 \begin{itemize}

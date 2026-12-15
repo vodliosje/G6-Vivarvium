@@ -24,7 +24,7 @@
   \vfill
   {\Large Group 6\par}
   \vspace{0.2in}
-  {\large December 4, 2026\par}
+  {\large December 14, 2026\par}
   \vspace*{1in}
 \end{titlepage}
 
@@ -128,14 +128,15 @@ animal has feeding logs.
   \toprule
   \textbf{Table} & \textbf{Main Fields} \\
   \midrule
-  users        & id, name, email, password\_hash \\
-  enclosures   & id, user\_id, name, type, temp\_min, temp\_max, humidity\_min, humidity\_max \\
-  animals      & id, enclosure\_id, name, species, feed\_interval\_days \\
-  readings     & id, enclosure\_id, temperature, humidity, source (manual or simulated),
-                 recorded\_at \\
-  feeding\_logs & id, animal\_id, food\_type, fed\_at \\
-  tasks        & id, enclosure\_id, title, due\_date, completed \\
-  alerts       & id, enclosure\_id, type, message, status, created\_at \\
+  users             & id, name, email, password\_hash, units, created\_at \\
+  enclosures        & id, user\_id, name, type, temp\_min\_c, temp\_max\_c, humidity\_min,
+                      humidity\_max, simulator\_on, device\_key\_hash \\
+  animals           & id, enclosure\_id, name, species, feeding\_interval\_days \\
+  readings          & id, enclosure\_id, temp\_c, humidity, source (simulator or manual),
+                      status (in range, warning, critical), recorded\_at \\
+  feedings          & id, animal\_id, fed\_at, food\_type, notes \\
+  maintenance\_tasks & id, enclosure\_id, title, due\_at, done\_at \\
+  alerts            & id, enclosure\_id, kind, severity, message, resolved\_at, created\_at \\
   \bottomrule
 \end{tabularx}
 \end{table}

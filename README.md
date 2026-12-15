@@ -15,18 +15,18 @@ A web app that helps reptile and amphibian owners track enclosure temperature an
 | Design Spec (pages, tools, Docker packages) | `g6-DesignSpec.tex`         |
 | Snapshot Objectives                         | `g6-SnapshotObjectives.tex` |
 | Workflow diagram                            | `workflows/`                |
-| TestRail test plan, cases, and run reports  | `TestRail/`                 |
+| TestRail test cases and run reports         | `TestRail/`                 |
 
 ## Run it (Windows)
 
 1. Install and open Docker Desktop.
 2. In PowerShell:
    ```
-   git clone YOUR-REPO-LINK
-   cd smart-vivarium
+   git clone https://github.com/vodliosje/G6-Vivarvium.git
+   cd G6-Vivarvium
    copy .env.example .env
    docker compose up --build
    ```
-3. Open http://localhost:3000
+3. Open http://localhost:5173
 
-![Workflow](/workflow/g6-workflow.png)
+![Workflow](workflows/g6-workflow.png)
