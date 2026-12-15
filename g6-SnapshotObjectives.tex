@@ -1,0 +1,110 @@
+% Snapshot Objectives -- Smart Vivarium Management System (Group 6)
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+% Red text = placeholder to confirm. When everything is checked, change {red} to {black}.
+\newcommand{\tbc}[1]{\textcolor{red}{#1}}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  \vspace*{2in}
+  {\Huge\bfseries Snapshot Objectives\par}
+  \vspace{0.3in}
+  {\LARGE Smart Vivarium Management System\par}
+  \vfill
+  {\Large Group 6\par}
+  \vspace{0.2in}
+  {\large December 2026\par}
+  \vspace*{1in}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+\section{Overview}
+This document lists the objectives of each snapshot and whether each one was finished.
+Status labels: \textbf{Done}, \textbf{Partly Done}, \textbf{Not Done}.
+
+\section{Snapshot 1 -- Planning}
+{Dates: 11/11 -- 11/30/2026}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}L l@{}}
+  \toprule
+  \textbf{Objective} & \textbf{Status} \\
+  \midrule
+  Choose the project idea and define the problem       & Done \\
+  Write SRS and SDD version 1.0                        & Done \\
+  Set up GitHub repository and Jira board              & Done \\
+  Plan the tech stack (React, Express, PostgreSQL)     & Done \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Snapshot 2 -- Core Design}
+{Dates: 12/01 -- 12/03/2026}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}L l@{}}
+  \toprule
+  \textbf{Objective} & \textbf{Status} \\
+  \midrule
+  {Design the database tables}                     & {Done} \\
+  {Design login, register, and enclosure pages}    & {Done} \\
+  {Write the Design Spec and docker-compose file}  & {Done} \\
+  {Write TestRail test cases; complete test run 1} & {Done} \\
+  {Update SRS/SDD to version 2.0}                  & {Done} \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Snapshot 3 -- Monitoring and Alerts}
+{Dates: 12/03 -- 12/10/2026}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}L l@{}}
+  \toprule
+  \textbf{Objective} & \textbf{Status} \\
+  \midrule
+  \tbc{Design readings, sensor simulator, and alert checks} & \tbc{Done} \\
+  \tbc{Design dashboard status and history charts}         & \tbc{Done} \\
+  \tbc{Complete test run 2}                                 & \tbc{Done} \\
+  \tbc{Update SRS/SDD to version 3.0}                       & \tbc{Done} \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Snapshot 4 -- Care Tracking and Final Documents}
+{Dates: 12/10 -- 12/14/2026}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}L l@{}}
+  \toprule
+  \textbf{Objective} & \textbf{Status} \\
+  \midrule
+  \tbc{Design feeding log and maintenance tasks}       & \tbc{Done} \\
+  \tbc{Write README and workflow diagram}              & \tbc{Done} \\
+  \tbc{Complete test run 3}                            & \tbc{Done} \\
+  \tbc{Update SRS/SDD to version 4.0}                  & \tbc{Done} \\
+  \tbc{Email alerts}                                   & \tbc{Partly Done} \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Future Work}
+\begin{itemize}
+  \item Connect real temperature and humidity sensors (for example, ESP32 with a DHT22).
+  \item Automatically control heat lamps and misters.
+  \item Mobile app with push notifications.
+  \item Let several users share one enclosure (families, pet stores, breeders).
+  \item Finish email alerts.
+\end{itemize}
+
+\end{document}

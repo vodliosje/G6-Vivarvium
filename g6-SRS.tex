@@ -1,0 +1,140 @@
+% Software Requirement Specification -- Smart Vivarium Management System (Group 6)
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{xcolor}
+% Red text = placeholder to confirm. When everything is checked, change {red} to {black}.
+\newcommand{\tbc}[1]{\textcolor{red}{#1}}
+\usepackage[hidelinks]{hyperref}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+% ---------------- Cover Page ----------------
+\begin{titlepage}
+  \centering
+  \vspace*{2in}
+  {\Huge\bfseries Software Requirement Specification\par}
+  \vspace{0.3in}
+  {\LARGE Smart Vivarium Management System\par}
+  \vspace{0.3in}
+  {\large Version 4.0\par}
+  \vfill
+  {\Large Group 6\par}
+  \vspace{0.2in}
+  {\large December 4, 2026\par}
+  \vspace*{1in}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+% ---------------- Version Description ----------------
+\section*{Version Description}
+\addcontentsline{toc}{section}{Version Description}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}l L l@{}}
+  \toprule
+  \textbf{Version} & \textbf{Description} & \textbf{Date} \\
+  \midrule
+  1.0 & Initial document for Snapshot 1. & Nov 30, 2026 \\
+  2.0 & Updated software interfaces for Docker and the database. & Dec 3, 2026 \\
+  3.0 & Added simulated sensor interface and alerts. & Dec 10, 2026 \\
+  4.0 & Added feeding and maintenance pages; final revisions. & Dec 14, 2026 \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+% ---------------- Introduction ----------------
+\section{Introduction}
+
+\subsection{Purpose}
+This document describes what the Smart Vivarium Management System must do for Snapshot 1.
+
+\subsection{Intended Audience}
+The development team, the instructor, and testers.
+
+\subsection{Software Overview}
+The Smart Vivarium Management System is a web app for reptile and amphibian owners. Users
+can:
+\begin{itemize}
+  \item add enclosures and the animals living in them;
+  \item record temperature and humidity, by hand or from a simulated sensor;
+  \item get alerts when conditions leave the safe range for the species;
+  \item log feedings and track maintenance tasks.
+\end{itemize}
+Real sensors and automatic control of heaters or misters are not part of Snapshot 1.
+
+% ---------------- External Interface Requirements ----------------
+\section{External Interface Requirements}
+
+\subsection{User Interface}
+Users interact with the system through a web browser on a computer or phone. The system
+shall provide:
+\begin{itemize}
+  \item \textbf{Login and Register pages} for creating an account and signing in.
+  \item \textbf{Dashboard} showing each enclosure's latest temperature, humidity, and status
+        (In Range, Warning, or Critical).
+  \item \textbf{Enclosure page} for editing settings, adding animals, logging readings,
+        turning the simulated sensor on or off, and viewing history charts.
+  \item \textbf{Feeding and Maintenance pages} for logging feedings and marking tasks done.
+  \item \textbf{Alerts page} listing alerts that the user can mark as resolved.
+\end{itemize}
+
+\subsection{Software Interfaces}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}l L@{}}
+  \toprule
+  \textbf{Interface} & \textbf{Description} \\
+  \midrule
+  Client to server   & The React app calls the Express REST API over HTTPS using JSON. \\
+  Server to database & The API reads and writes data in PostgreSQL. \\
+  Simulator to server & The sensor simulator sends readings to the same API endpoint a
+                        real sensor would use later. \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+% ---------------- Legal and Ethical Considerations ----------------
+\section{Legal and Ethical Considerations}
+
+\subsection{Data Storage and Privacy}
+\begin{itemize}
+  \item The system stores only a user's name, email, hashed password, and their enclosure
+        and animal records.
+  \item Passwords are hashed; data is sent over HTTPS.
+  \item Users can only see their own data.
+  \item Users can delete their account and all of their data.
+\end{itemize}
+
+\subsection{Legal and Ethical Issues}
+\begin{itemize}
+  \item \textbf{User consent:} users must agree to a short privacy notice when signing up.
+  \item \textbf{Data protection:} user data is never sold or shared.
+  \item \textbf{Reliance on the app:} the app supports animal care but does not replace
+        regular checks or a veterinarian. Simulated readings are clearly labeled.
+\end{itemize}
+
+% ---------------- Glossary ----------------
+\section{Glossary}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}l L@{}}
+  \toprule
+  \textbf{Acronym} & \textbf{Meaning} \\
+  \midrule
+  API   & Application Programming Interface \\
+  HTTPS & Hypertext Transfer Protocol Secure \\
+  JSON  & JavaScript Object Notation \\
+  REST  & Representational State Transfer \\
+  SRS   & Software Requirement Specification \\
+  UI    & User Interface \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\end{document}

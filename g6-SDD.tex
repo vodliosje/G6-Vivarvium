@@ -1,0 +1,175 @@
+% Software Design Document -- Smart Vivarium Management System (Group 6)
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{xcolor}
+% Red text = placeholder to confirm. When everything is checked, change {red} to {black}.
+\newcommand{\tbc}[1]{\textcolor{red}{#1}}
+\usepackage[hidelinks]{hyperref}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+% ---------------- Cover Page ----------------
+\begin{titlepage}
+  \centering
+  \vspace*{2in}
+  {\Huge\bfseries Software Design Document\par}
+  \vspace{0.3in}
+  {\LARGE Smart Vivarium Management System\par}
+  \vspace{0.3in}
+  {\large Version 4.0\par}
+  \vfill
+  {\Large Group 6\par}
+  \vspace{0.2in}
+  {\large December 4, 2026\par}
+  \vspace*{1in}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+% ---------------- Version Description ----------------
+\section*{Version Description}
+\addcontentsline{toc}{section}{Version Description}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}l L l@{}}
+  \toprule
+  \textbf{Version} & \textbf{Description} & \textbf{Date} \\
+  \midrule
+  1.0 & Initial document for Snapshot 1. & Nov 30, 2026 \\
+  2.0 & Added database design and Docker deployment. & Dec 03, 2026 \\
+  3.0 & Added sensor simulator and alert workflow. & Dec 10, 2026 \\
+  4.0 & Added feeding and maintenance tables; final revisions. & Dec 14, 2026 \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+% ---------------- Introduction ----------------
+\section{Introduction}
+
+\subsection{Purpose}
+This document explains how the Smart Vivarium Management System is designed: its
+components, how they work together, and how data is stored.
+
+\subsection{Intended Audience}
+The development team, the instructor, and anyone testing or maintaining the system.
+
+\subsection{System Overview}
+The Smart Vivarium Management System is a web app that helps reptile and amphibian owners
+track enclosure temperature and humidity, feeding, and maintenance. It alerts the owner
+when conditions are unsafe or a task is overdue. For Snapshot 1, readings are entered by
+hand or come from a simulated sensor; no real hardware is required.
+
+% ---------------- System Architecture ----------------
+\section{System Architecture}
+
+\subsection{Workflow}
+\begin{enumerate}
+  \item The user signs up and logs in.
+  \item The user adds an enclosure and the animals in it. Safe temperature and humidity
+        ranges are filled in from the animal's species.
+  \item Readings arrive from manual entry or the simulated sensor and are saved.
+  \item The server checks each reading against the safe range and creates an alert if it
+        is outside it.
+  \item The server also checks regularly for overdue feedings and maintenance tasks.
+  \item The user sees status, history, and alerts on the dashboard.
+\end{enumerate}
+
+\subsection{Components}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}l l L@{}}
+  \toprule
+  \textbf{Component} & \textbf{Technology} & \textbf{Role} \\
+  \midrule
+  Client side      & React        & Web pages the user interacts with. \\
+  Server side      & Node.js, Express & REST API: login, saving data, checking readings,
+                                      creating alerts. \\
+  Database         & PostgreSQL   & Stores users, enclosures, animals, readings, feedings,
+                                    tasks, and alerts. \\
+  Sensor simulator & Node.js script & Sends fake temperature and humidity readings to the
+                                      API every few minutes. \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Deployment}
+Each component runs in its own Docker container. One \texttt{docker-compose.yml} file
+starts the client, API server, database, and simulator together with
+\texttt{docker compose up}. Passwords and secret keys are kept in a \texttt{.env} file
+that is not uploaded to GitHub. See the Design Spec for the full package list.
+
+% ---------------- User Interface ----------------
+\section{User Interface}
+
+\subsection{How to Use the System}
+\begin{enumerate}
+  \item Register an account and log in.
+  \item Click \textbf{Add Enclosure} and enter its name and type.
+  \item Add animals to the enclosure and choose their species.
+  \item Log readings by hand, or turn on the simulated sensor.
+  \item Check the \textbf{Dashboard}: each enclosure shows its latest readings and a
+        status of In Range, Warning, or Critical.
+  \item Log feedings and mark maintenance tasks as done.
+  \item Open the \textbf{Alerts} page to view and resolve alerts.
+\end{enumerate}
+
+\subsection{Database Design}
+Each user owns enclosures. Each enclosure has animals, readings, tasks, and alerts. Each
+animal has feeding logs.
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}l L@{}}
+  \toprule
+  \textbf{Table} & \textbf{Main Fields} \\
+  \midrule
+  users        & id, name, email, password\_hash \\
+  enclosures   & id, user\_id, name, type, temp\_min, temp\_max, humidity\_min, humidity\_max \\
+  animals      & id, enclosure\_id, name, species, feed\_interval\_days \\
+  readings     & id, enclosure\_id, temperature, humidity, source (manual or simulated),
+                 recorded\_at \\
+  feeding\_logs & id, animal\_id, food\_type, fed\_at \\
+  tasks        & id, enclosure\_id, title, due\_date, completed \\
+  alerts       & id, enclosure\_id, type, message, status, created\_at \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Screenshots}
+Screenshots will be added once the interface is built.
+
+% ---------------- Glossary ----------------
+\section{Glossary}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}l L@{}}
+  \toprule
+  \textbf{Acronym} & \textbf{Meaning} \\
+  \midrule
+  API  & Application Programming Interface \\
+  DB   & Database \\
+  JSON & JavaScript Object Notation \\
+  REST & Representational State Transfer \\
+  SDD  & Software Design Document \\
+  SQL  & Structured Query Language \\
+  UI   & User Interface \\
+  Docker & Tool that packages each part of the app into a container \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+% ---------------- References ----------------
+\section{References}
+\begin{enumerate}
+  \item React documentation: \url{https://react.dev}
+  \item Express documentation: \url{https://expressjs.com}
+  \item PostgreSQL documentation: \url{https://www.postgresql.org/docs/}
+  \item ReptiFiles reptile care guides: \url{https://reptifiles.com}
+\end{enumerate}
+
+\end{document}

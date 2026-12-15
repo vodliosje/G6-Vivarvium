@@ -1,0 +1,147 @@
+% README / User Manual -- Smart Vivarium Management System (Group 6)
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+% Red text = placeholder to confirm. When everything is checked, change {red} to {black}.
+\newcommand{\tbc}[1]{\textcolor{red}{#1}}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  \vspace*{2in}
+  {\Huge\bfseries README / User Manual\par}
+  \vspace{0.3in}
+  {\LARGE Smart Vivarium Management System\par}
+  \vfill
+  {\Large Group 6\par}
+  \vspace{0.2in}
+  {\large December 2026\par}
+  \vspace*{1in}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+\section{Project Links}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}l L@{}}
+  \toprule
+  \textbf{Resource} & \textbf{Link} \\
+  \midrule
+  Jira board        & \tbc{https://cs3338-group-6.atlassian.net/jira/software/projects/SV/summary} \\
+  GitHub repository & \tbc{https://github.com/vodliosje/G6-Vivarvium} \\
+  Video presentation & \tbc{https://youtu.be/eenuyxhddy8} \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Objective}
+Build a web application that helps reptile and amphibian owners keep their animals healthy
+by tracking enclosure temperature and humidity, feeding, and maintenance in one place, and
+by alerting the owner when something needs attention.
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}l L@{}}
+  \toprule
+  \textbf{Objective} & \textbf{Description} \\
+  \midrule
+  Track conditions   & Record temperature and humidity for each enclosure, by hand or
+                       from a simulated sensor. \\
+  Warn early         & Alert the owner when a reading is outside the safe range for the
+                       species. \\
+  Track care         & Log feedings and schedule maintenance tasks such as cleaning and
+                       bulb changes. \\
+  Show history       & Display charts so owners can spot problems over time. \\
+  Easy access        & Run the whole system with one Docker command. \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Goals and Why It Is Needed}
+Reptiles and amphibians cannot control their own body heat, so they depend on their
+enclosure. If the temperature or humidity is wrong for too long, they can develop
+shedding problems, respiratory infections, or stop eating. Many owners track this with
+notebooks or memory and notice problems late. This system:
+\begin{itemize}
+  \item keeps all care information for every enclosure in one place;
+  \item uses species-based safe ranges, so new owners do not have to look them up;
+  \item reminds owners about feedings and maintenance before they are missed.
+\end{itemize}
+
+\section{Features}
+\begin{itemize}
+  \item User accounts with secure login
+  \item Enclosure and animal profiles
+  \item Manual and simulated temperature and humidity readings
+  \item Status for each enclosure: In Range, Warning, or Critical
+  \item Alerts for unsafe readings, overdue feedings, and overdue tasks
+  \item Feeding log and maintenance task list
+  \item History charts
+\end{itemize}
+
+\section{How to Download and Run}
+
+\subsection{Requirements}
+\begin{itemize}
+  \item Windows 10/11, macOS, or Linux
+  \item Docker Desktop, which includes Docker Compose:\\ \url{https://www.docker.com/products/docker-desktop/}
+  \item Git: \url{https://git-scm.com/downloads}
+\end{itemize}
+
+\subsection{Steps (Windows)}
+\begin{enumerate}
+  \item Install and open \textbf{Docker Desktop}. Wait until it says Docker is running.
+  \item Open \textbf{PowerShell} and download the project:
+\begin{verbatim}
+git clone https://github.com/YOUR-ORG/smart-vivarium.git
+cd smart-vivarium
+\end{verbatim}
+  \item Copy the example settings file:
+\begin{verbatim}
+copy .env.example .env
+\end{verbatim}
+  \item Start everything:
+\begin{verbatim}
+docker compose up --build
+\end{verbatim}
+  \item Open a browser and go to \url{http://localhost:3000}.
+  \item To stop the app, press \texttt{Ctrl+C} in PowerShell, then run
+        \texttt{docker compose down}.
+\end{enumerate}
+On macOS or Linux, use \texttt{cp .env.example .env} in step 3; all other steps are the same.
+
+\section{How to Use}
+\begin{enumerate}
+  \item Click \textbf{Register} and create an account, then log in.
+  \item Click \textbf{Add Enclosure} and enter its name and type.
+  \item Add animals and choose their species. Safe ranges fill in automatically.
+  \item Log a reading by hand, or turn on the simulated sensor on the enclosure page.
+  \item Watch the \textbf{Dashboard} for each enclosure's status.
+  \item Log feedings and mark maintenance tasks as done.
+  \item Open \textbf{Alerts} to view and resolve alerts.
+\end{enumerate}
+
+\section{Team}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}l L@{}}
+  \toprule
+  \textbf{Member} & \textbf{Main Responsibility} \\
+  \midrule
+  {Loc Nguyen} & \tbc{Project lead, documentation (SRS/SDD)} \\
+  {Loc Nguyen} & \tbc{Front end (React pages)} \\
+  {Loc Nguyen} & \tbc{Back end (API, alerts, simulator)} \\
+  {Loc Nguyen} & \tbc{Database, Docker, testing (TestRail)} \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\end{document}
